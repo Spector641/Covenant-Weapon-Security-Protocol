@@ -1,24 +1,22 @@
-params ["_unit","_item"];
+/*
+    Covenant Weapon Security Protocol
+    Starts the failsafe when an unauthorized unit takes a protected weapon.
+*/
 
-// Guarantee the weapons list is loaded instantly
-CWSP_CovenantWeapons = [
-    "OPTRE_FC_T50_SRS",
-    "OPTRE_FC_T51_Repeater",
-    "OPTRE_FC_T33_FuelRod_Cannon",
-    "OPTRE_FC_Plasma_Pistol",
-    "OPTRE_FC_Needler",
-    "OPTRE_FC_T25_Rifle",
-    "OPTRE_FC_T25_Rifle_Folded",
-    "OPTRE_FC_T31_NeedleRifle",
-    "OPTRE_FC_T50_ConcussionRifle",
-    "OPTRE_FC_T51_Carbine"
-];
+params ["_unit", "_item"];
 
-// Is it a supported Covenant weapon?
-if !(_item in CWSP_CovenantWeapons) exitWith {};
-
-// If the unit IS authorized (e.g. Elite), do nothing
+if (!CWSP_enabled) exitWith {};
+if !([_item] call CWSP_fnc_isRestricted) exitWith {};
 if ([_unit] call CWSP_fnc_isAuthorized) exitWith {};
 
-// If unauthorized (BLUFOR), initiate security protocols
-[_unit,_item] spawn CWSP_fnc_startFailsafe;
+// Remember what was picked up. Weapons issued by the mission itself are never flagged.
+private _flagged = (_unit getVariable ["CWSP_flagged", []]) select { _x in weapons _unit };
+_flagged pushBackUnique _item;
+_unit setVariable ["CWSP_flagged", _flagged];
+
+// A sequence is already running for a weapon the unit still holds: let it finish,
+// otherwise picking up a second weapon would reset the countdown.
+if (CWSP_activeWeapon isNotEqualTo "" && {CWSP_activeWeapon in weapons _unit}) exitWith {};
+
+CWSP_activeWeapon = _item;
+[_unit, _item] spawn CWSP_fnc_startFailsafe;

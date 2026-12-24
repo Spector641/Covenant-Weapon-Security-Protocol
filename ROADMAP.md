@@ -8,7 +8,7 @@
 - [x] Weapon release cancellation
 - [x] Sound effects
 - [ ] Halo-style UI
-- [ ] Weapon-specific failsafes
+- [x] Weapon-specific failsafes
 
 ---
 

@@ -6,6 +6,59 @@ The format is based on Keep a Changelog and the project follows Semantic Version
 
 ---
 
+## [0.7.0] - Weapon-Specific Explosions
+
+### Added
+- Every Covenant weapon has its own Halo explosion, from a tiny green flash for the Plasma Pistol to a huge green blast for the Fuel Rod Cannon.
+- **By weapon** option for the explosion severity. When several protected weapons are held, the biggest one decides. Custom weapons use a medium blue explosion.
+
+### Changed
+- **By weapon** is the new default. Before, every weapon exploded with a kill distance of about 40 m; now it ranges from about 6 m to 40 m. Choose **Catastrophic** to get the old behaviour back.
+
+### Fixed
+- Heavy armour and OPTRE energy shields could save the holder from smaller explosions. The holder now always dies, unless the mission has made the unit invulnerable or the severity is None.
+
+---
+
+## [0.6.0] - Halo Explosions
+
+### Added
+- Halo explosions for each severity: plasma grenade (Small), needler supercombine (Medium), fuel rod (Large) and Wraith plasma mortar (Catastrophic).
+- **Halo explosions** setting to switch back to the standard Arma explosions.
+
+### Changed
+- With OPTRE First Contact loaded, the default explosion now looks like a Wraith plasma mortar instead of a bomb. The kill distance is the same.
+
+The crater marks, needler crystals and sounds belong to OPTRE First Contact and are used from that mod, not copied. Without it, the standard explosions are used.
+
+---
+
+## [0.5.0] - CBA Settings
+
+The defaults keep the behaviour of 0.4.0.
+
+### Added
+- CBA Settings, enforced by the server in multiplayer:
+  - Custom weapon list with `*` wildcards, with or without the Covenant weapons.
+  - Countdown length from 1 to 60 seconds.
+  - Explosion severity: None, Small, Medium, Large or Catastrophic.
+  - Unauthorized sides.
+  - Warning title.
+  - On/off switch.
+- Per-unit authorization with the `CWSP_authorized` variable.
+- Seven more OPTRE First Contact weapons: T51B Carbine, T51/J Repeater, T25/J Rifle (and folded), T33 Fuel Rod Cannon (guided), T60 Pulse Carbine and the T50 Concussion Rifle (spirit).
+
+### Fixed
+- Dropping the weapon during the countdown now cancels at once. Before, the sequence kept running for several seconds.
+- Dropping a weapon and picking it up again now restarts the full countdown. Before, two sequences overlapped and it exploded early.
+- A second protected weapon no longer starts a second sequence.
+- Stowing the weapon in a backpack no longer saves it from being destroyed.
+- The explosion now happens at the player on ships and other places above water.
+- Captive or unconscious players are now checked by their real side.
+- The warning text is centred.
+
+---
+
 ## [0.4.0] - Audio Integration
 
 ### Added

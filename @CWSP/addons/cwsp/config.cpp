@@ -4,11 +4,18 @@ class CfgPatches
     {
         name = "Covenant Weapon Security Protocol";
         author = "Spector641";
+        artists[] = {"Origami (Blood Witch)"};
+        url = "https://www.patreon.com/Spector641";
+        version = "0.7.0";
+        versionStr = "0.7.0";
+        versionAr[] = {0,7,0};
         requiredVersion = 2.16;
 
         requiredAddons[] =
         {
-            "cba_main"
+            "A3_Data_F_AoW_Loadorder",
+            "cba_main",
+            "cba_settings"
         };
 
         units[] = {};
@@ -24,6 +31,10 @@ class CfgFunctions
         {
             file = "addons\cwsp\functions";
 
+            class initSettings {};
+            class initPlayer {};
+            class updateWeapons {};
+            class isRestricted {};
             class detectWeapon {};
             class startFailsafe {};
             class abortFailsafe {};
@@ -32,7 +43,16 @@ class CfgFunctions
             class showTerminal {};
             class playAudio {};
             class playEffects {};
+            class selectExplosion {};
         };
+    };
+};
+
+class Extended_PreInit_EventHandlers
+{
+    class CWSP_PreInit
+    {
+        init = "call CWSP_fnc_initSettings";
     };
 };
 
@@ -40,6 +60,8 @@ class Extended_PostInit_EventHandlers
 {
     class CWSP_PostInit
     {
-        init = "player addEventHandler ['Take', { params ['_unit','','_item']; [_unit,_item] call CWSP_fnc_detectWeapon; }];";
+        clientInit = "call CWSP_fnc_initPlayer";
     };
 };
+
+#include "halo_explosions.hpp"
